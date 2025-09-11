@@ -12,7 +12,7 @@
 
 #include "minitalk.h"
 
-volatile sig_atomic_t g_ack_received = 0;
+void	handle_ack = 0;
 
 void	handle_ack(int sig)
 {
@@ -66,7 +66,7 @@ int	main(int argc, char **argv)
 
 	i = 0;
 	while (argv[2][i])
-		send_char(pid, argv[2][i++]);
-	send_char(pid, '\0');
+		send_char(pid, argv[2][i++], 0);
+	send_char(pid, '\0',0);
 	return (0);
 }
