@@ -12,7 +12,7 @@
 
 #include "minitalk.h"
 
-void	handle_ack = 0;
+int	handle_ack = 0;
 
 void	handle_ack(int sig)
 {
@@ -20,10 +20,8 @@ void	handle_ack(int sig)
 	g_ack_received = 1;
 }
 
-void	send_char(int pid, char c)
+void	send_char(int pid, char c, int bit_index)
 {
-	int	bit_index = 0;
-
 	while (bit_index < 8)
 	{
 		g_ack_received = 0;
